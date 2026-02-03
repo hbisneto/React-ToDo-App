@@ -1,53 +1,83 @@
-import { useState } from 'react'
-
+import { useState, useEffect } from 'react'
 
 const ToDoList = () => {
-
     const [tasks, setTasks] = useState([])
     const [newTask, setNewTask] = useState('')
 
-    function handleChange(event) {
-        setNewTask(event.target.value)
+    useEffect(() => {
+        const savedTasks = localStorage.getItem('tasks')
+        if (savedTasks) {
+            setTasks(JSON.parse(savedTasks))
+        }
+    }, [])
 
+    useEffect(() => {
+        localStorage.setItem('tasks', JSON.stringify(tasks))
+    }, [tasks])
+
+    function handleChange(e) {
+        setNewTask(e.target.value)
     }
 
     function addTask() {
+        if (!newTask.trim()) return
 
-        if (newTask.trim() !== '') {
-            setTasks(t => [...t, newTask])
-            setNewTask('')
+        setTasks(prev => [
+            ...prev,
+            { id: Date.now(), text: newTask }
+        ])
+
+        setNewTask('')
+    }
+
+    function deleteTask(id) {
+        setTasks(prev => prev.filter(task => task.id !== id))
+    }
+
+    function handleKeyDown(e) {
+        if (e.key === 'Enter') {
+            addTask()
         }
-
-
     }
 
-    function deleteTask(index) {
-        const updatedTasks = tasks.filter((_, i) => i !== index)
-        setTasks(updatedTasks)
-    }
     return (
-        <div className="container">
-            <h1>To-Do List</h1>
-            <input
-                type="text"
-                placeholder='Enter a task...'
-                value={newTask}
-                onChange={handleChange}
-            />
-            <button onClick={addTask} className='add-button'>
-                Add
-            </button>
-            <ol>
-                {tasks.map((task, index) =>
-                    <li className='list-item' key={index}>
-                        <span>{task}</span>
+        <div className="container mt-5" style={{ maxWidth: 500 }}>
+            <h1 className="mb-4 text-center">📝 To-Do List</h1>
+
+            <div className="input-group mb-3">
+                <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Enter a task..."
+                    value={newTask}
+                    onChange={handleChange}
+                    onKeyDown={handleKeyDown}
+                />
+                <button className="btn btn-primary" onClick={addTask}>
+                    Add
+                </button>
+            </div>
+
+            {tasks.length === 0 && (
+                <p className="text-muted text-center">No tasks yet 👀</p>
+            )}
+
+            <ul className="list-group">
+                {tasks.map(task => (
+                    <li
+                        key={task.id}
+                        className="list-group-item d-flex justify-content-between align-items-center"
+                    >
+                        <span>{task.text}</span>
                         <button
-                            className='delete-button'
-                            onClick={() => deleteTask(index)}
-                        >DELETE
+                            className="btn btn-sm btn-danger"
+                            onClick={() => deleteTask(task.id)}
+                        >
+                            Delete
                         </button>
-                    </li>)}
-            </ol>
+                    </li>
+                ))}
+            </ul>
         </div>
     )
 }
