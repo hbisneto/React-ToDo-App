@@ -1,8 +1,11 @@
 {
   "name": "todo",
   "version": "1.0.0",
+  "description": "Electron ToDo Desktop Application",
+  "author": "Heitor Bisneto",
   "private": true,
   "main": "main.js",
+  "homepage": "./",
   "dependencies": {
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -21,7 +24,11 @@
     "electron-dev": "npm run dev",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "dist": "npm run build && electron-builder --mac --universal"
+    "dist": "npm run build && electron-builder",
+    "dist:debug": "npm run build && electron-builder --dir",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:linux": "npm run build && electron-builder --linux"
   },
   "build": {
     "appId": "com.bisneto.todoapp",
@@ -31,12 +38,29 @@
     },
     "files": [
       "build/**/*",
-      "main.js",
-      "node_modules/**/*"
+      "main.js"
     ],
     "mac": {
       "category": "public.app-category.productivity",
-      "target": ["dmg", "zip"]
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "public/icon.icns"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "public/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "public/icon.png"
     },
     "extraMetadata": {
       "main": "main.js"
@@ -65,7 +89,6 @@
     "concurrently": "^9.2.1",
     "electron": "^32.0.0",
     "electron-builder": "^25.0.5",
-    "electron-is-dev": "^1.2.0",
     "wait-on": "^9.0.3"
   }
 }
