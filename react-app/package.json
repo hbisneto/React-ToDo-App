@@ -53,6 +53,10 @@
         "nsis",
         "portable"
       ],
+      "nsis": {
+        "oneClick": false,
+        "allowToChangeInstallationDirectory": true
+      },
       "icon": "public/icon.ico"
     },
     "linux": {
