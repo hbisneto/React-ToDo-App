@@ -2,7 +2,10 @@
   "name": "todo",
   "version": "1.0.0",
   "description": "Electron ToDo Desktop Application",
-  "author": "Heitor Bisneto",
+  "author": {
+    "name": "Heitor Bisneto",
+    "email": "heitor.bardemaker@live.com"
+  },
   "private": true,
   "main": "main.js",
   "homepage": "./",
@@ -53,10 +56,6 @@
         "nsis",
         "portable"
       ],
-      "nsis": {
-        "oneClick": false,
-        "allowToChangeInstallationDirectory": true
-      },
       "icon": "public/icon.ico"
     },
     "linux": {
@@ -65,6 +64,10 @@
         "deb"
       ],
       "icon": "public/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     },
     "extraMetadata": {
       "main": "main.js"
